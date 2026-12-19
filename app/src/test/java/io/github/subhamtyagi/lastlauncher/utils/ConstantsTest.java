@@ -1,4 +1,4 @@
-package io.github.subhamtyagi.lastlauncher.utils;
+package io.github.subhamtyagi.monolite.utils;
 
 import org.junit.Assert;
 import org.junit.Before;
@@ -25,3 +25,4 @@ public class ConstantsTest {
         Assert.assertEquals(Constants.SORT_BY_SIZE, 2);
     }
 }
+

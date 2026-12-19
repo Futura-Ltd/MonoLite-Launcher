@@ -1,4 +1,4 @@
-package io.github.subhamtyagi.lastlauncher;
+package io.github.subhamtyagi.monolite;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
@@ -37,3 +37,4 @@ public class LocaleTest {
         assertEquals("zh", zh.toLanguageTag());
     }
 }
+

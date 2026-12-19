@@ -22,7 +22,7 @@
     android:orientation="vertical">
 
 
-    <io.github.subhamtyagi.lastlauncher.views.colorseekbar.ColorSeekBar
+    <io.github.subhamtyagi.monolite.views.colorseekbar.ColorSeekBar
         android:id="@+id/colorSlider1"
         app:colorSeeds="@array/material_colors1"
         android:layout_width="match_parent"
@@ -70,4 +70,5 @@
     </LinearLayout>
 
 </LinearLayout>
+
 
