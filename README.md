@@ -11,9 +11,9 @@
 
 <h2 align="center"><b> Features</b></h2>
 
-* Low battery and CPU usage.
-* Faster than fastest. :)
-* Always free(As in Beer and also as in freedom) and libre copylefted software with no ads.
+* Minimal battery and CPU usage.
+* Faster than light. :)
+* Always free and libre copylefted software with no ads.
 * Material design.
 * No icons and widgets.
 * Colourful app names.
