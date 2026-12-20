@@ -88,7 +88,8 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
         findViewById(R.id.settings_restart_launcher).setOnClickListener(this);
         findViewById(R.id.settings_frozen_apps).setOnClickListener(this);
         findViewById(R.id.settings_hidden_apps).setOnClickListener(this);
-
+        freezeSize = findViewById(R.id.settings_freeze_size);
+        freezeSize.setOnClickListener(this);
 
         //reflect the DB value
         if (DbUtils.isSizeFrozen()) {
