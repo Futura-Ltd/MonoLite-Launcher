@@ -2,7 +2,7 @@ Last Launcher er Hurtig, Enkel, Minimalistisk, Tilpasselig Android launcher. Det
 
 <p>
 *************************
-**Dette er <font color="#FF6E40"><b>Beta udgivelse</b></font>**
+**Dette er <font color="#FFA8EF"><b>Beta udgivelse</b></font>**
 *************************
 </p>
 

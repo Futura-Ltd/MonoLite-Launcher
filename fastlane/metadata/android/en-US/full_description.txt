@@ -1,8 +1,8 @@
-Last Launcher is Quick, Simple, Minimalist, Customizable Android launcher. It aims to provide fastest and simplest ever user experience.
+MonoLite Launcher is Quick, Simple, Minimalist, Functional Android launcher. It aims to provide fastest and simplest ever user experience.
 
 <p>
 *************************
-**This is <font color="#FF6E40"><b>Beta release</b></font>***
+**This is <font color="#FFA8EF"><b>Beta release</b></font>***
 *************************
 </p>
 
@@ -14,7 +14,7 @@ Last Launcher is Quick, Simple, Minimalist, Customizable Android launcher. It ai
 
 <h2>🚀 Performance</h2>
 ▶ Faster than Fastest :)
-▶ Lightweight and small APK size of less than 130KB.
+▶ Lightweight and small APK size of less than 250KB.
 ▶ Low memory and CPU usage.
 
 <h2>💥 Features</h2>
@@ -23,13 +23,11 @@ Last Launcher is Quick, Simple, Minimalist, Customizable Android launcher. It ai
 ▶ Resizable and colourful app names.
 ▶ Sort apps by various ways.
 ▶ Custom alignment and padding.
-▶ Random Colors.
-▶ Multiple themes.
 ▶ Hide apps.
 ▶ Freeze apps size.
 ▶ Backup/restore launcher data.
 ▶ No icon and widgets <strike>(may be a disadvantage)</strike>.
-▶ For more <font color="#FF6E40"><b>try launcher</b></font> and see the difference.
+▶ For more <font color="#FFA8EF"><b>try launcher</b></font> and see the difference.
 
 <h2> Privacy<h2>
 ▶ No Internet access permission.
@@ -37,8 +35,8 @@ Last Launcher is Quick, Simple, Minimalist, Customizable Android launcher. It ai
 ▶ All data is stored on your device private storage and sensitive data is cipher with a simple algorithm.
 
 <h2>Navigation</h2>
-▶<font color="#FF6E40"> Long click on EMPTY AREA to access launcher settings.</font>
-▶<font color="#FF6E40"> Swipe RIGHT to access Search Bar.</font>
-▶<font color="#FF6E40"> To hide search bar press Back/Home or Swipe LEFT onthe screen.</font>
+▶<font color="#FFA8EF"> Long click on EMPTY AREA to access launcher settings.</font>
+▶<font color="#FFA8EF"> Swipe RIGHT to access Search Bar.</font>
+▶<font color="#FFA8EF"> To hide search bar press Back/Home or Swipe LEFT onthe screen.</font>
 
 <h4>Translate this app on <a href="https://hosted.weblate.org/projects/last-launcher">Weblate(https://hosted.weblate.org/projects/last-launcher)</a> in your local language.</h4>
