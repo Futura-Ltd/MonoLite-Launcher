@@ -167,60 +167,8 @@ public class DbUtils {
         SpUtils.getInstance().remove(activityName);
     }
 
-    public static int getTheme() {
-        int theme = SpUtils.getInstance().getInt(LAUNCHER_THEME, 2);
-        switch (theme) {
-            case 1:
-                return R.style.Wallpaper;
-            case 2:
-                return R.style.AppTheme;
-            case 3:
-                return R.style.White;
-            case 4:
-                return R.style.WhiteOnGrey;
-            case 5:
-                return R.style.Black;
-            case 6:
-                return R.style.BlackOnGrey;
-            case 7:
-                return R.style.Hacker_green;
-            case 8:
-                return R.style.Hacker_red;
-        }
 
-        return R.style.AppTheme;
-    }
-
-    public static void setTheme(int id) {
-        int theme = 0;
-        switch (id) {
-            case R.style.Wallpaper:
-                theme = 1;
-                break;
-            case R.style.AppTheme:
-                theme = 2;
-                break;
-            case R.style.White:
-                theme = 3;
-                break;
-            case R.style.WhiteOnGrey:
-                theme = 4;
-                break;
-            case R.style.Black:
-                theme = 5;
-                break;
-            case R.style.BlackOnGrey:
-                theme = 6;
-                break;
-            case R.style.Hacker_green:
-                theme = 7;
-                break;
-            case R.style.Hacker_red:
-                theme = 8;
-                break;
-        }
-        SpUtils.getInstance().putInt(LAUNCHER_THEME, theme);
-    }
+         
 
     public static String getFonts() {
         return SpUtils.getInstance().getString(LAUNCHER_FONTS, null);
@@ -235,13 +183,6 @@ public class DbUtils {
         SpUtils.getInstance().putBoolean(READ_WRITE_PERMISSION, b);
     }
 
-    public static boolean isRandomColor() {
-        return SpUtils.getInstance().getBoolean(RANDOM_COLOR_FOR_APPS, false);
-    }
-
-    public static void randomColor(boolean b) {
-        SpUtils.getInstance().putBoolean(RANDOM_COLOR_FOR_APPS, b);
-    }
 
     public static void freezeSize(boolean b) {
         SpUtils.getInstance().putBoolean(LAUNCHER_FREEZE_SIZE, b);
@@ -399,13 +340,7 @@ public class DbUtils {
         SpUtils.getInstance().putInt(APPS_SORTS_TYPE, type);
     }
 
-    public static boolean getAppSortReverseOrder() {
-        return SpUtils.getInstance().getBoolean(APPS_SORTS_REVERSE_ORDER, false);
-    }
-
-    public static void setAppSortReverseOrder(boolean reverseOrder) {
-        SpUtils.getInstance().putBoolean(APPS_SORTS_REVERSE_ORDER, reverseOrder);
-    }
+    
 
     //  a simple ciphered counter: "opening counter" is a private thing
     // rest is on device security

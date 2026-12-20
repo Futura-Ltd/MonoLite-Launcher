@@ -195,15 +195,13 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
             new CrashUtils(getApplicationContext(), "");
         }
 
-        int theme = DbUtils.getTheme();
-        //theme must be set before setContentView
-        setTheme(theme);
+       setTheme(R.style.AppTheme);
 
         setContentView(R.layout.activity_launcher);
 
         // set the status bar color as per theme
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            setNavigationAndStatusBarColor(theme);
+            setNavigationAndStatusBarColor(R.style.AppTheme);
         }
         // set the fonts
         setFont();
@@ -266,15 +264,6 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
             // getWindow().setNavigationBarColor(getResources().getColor(android.R.color.transparent));
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            switch (theme) {
-                case R.style.White:
-                case R.style.WhiteOnGrey:
-                case R.style.BlackOnGrey: {
-                    getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-                }
-            }
-        }
     }
 
     public void setFont() {
@@ -353,37 +342,14 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
 
             // get app color
             color = DbUtils.getAppColor(activity);
-
-            /*Drawable icon = null;
-            try {
-                icon = getPackageManager().getApplicationIcon(packageName);
-            } catch (PackageManager.NameNotFoundException e) {
-                e.printStackTrace();
-            }
-            color= Utils.getDominantColor(Utils.drawableToBitmap(icon));*/
-
-
-            // check for default color : set default colors if random color is not set
-            if (!DbUtils.isRandomColor() && color == DbUtils.NULL_TEXT_COLOR) {
+            if (color == DbUtils.NULL_TEXT_COLOR) {
                 color = DbUtils.getAppsColorDefault();
-                if (coloredAppsList.contains(packageName)) {
-                    color = Utils.getColor();
-                }
-
             }
+            
             // whether app size is frozen
             boolean freeze = DbUtils.isAppFrozen(activity);
 
-            // this is a separate implementation of ColorSniffer app
-            // if User set the color from external app like ColorSniffer
-            // then use that colors
-            if (BuildConfig.enableColorSniffer) {
-                if (DbUtils.isExternalSourceColor() && color == DbUtils.NULL_TEXT_COLOR) {
-                    color = DbUtils.getAppColorExternalSource(activity);
-                }
-            } else if (DbUtils.isRandomColor() && color == DbUtils.NULL_TEXT_COLOR) {
-                color = Utils.generateColorFromString(appName);
-            }
+           
 
 
             int openingCounts = DbUtils.getOpeningCounts(activity);
@@ -401,7 +367,6 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
             // save all and add this is to app list
             mAppsList.add(new Apps(false, activity, appName, getCustomView(), color, textSize, hide, freeze, openingCounts, updateTime));
 
-        }
 
         // now adds Shortcut
         // shortcut are stored in DB, android doesn't store them
@@ -435,13 +400,8 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                 if (sSize == DbUtils.NULL_TEXT_SIZE) {
                     sSize = DEFAULT_TEXT_SIZE_NORMAL_APPS;
                 }
-
-                if (sColor == DbUtils.NULL_TEXT_COLOR) {
-                    if (DbUtils.isRandomColor()) {
-                        sColor = Utils.generateColorFromString(sName);
-                    } else {
-                        sColor = DbUtils.getAppsColorDefault();
-                    }
+                if (sColor ==DbUtils.NULL_TEXT_COLOR) {
+                    sColor = DbUtils.getAppsColorDefault();
                 }
 
                 boolean sFreeze = DbUtils.isAppFrozen(sActivity);
@@ -458,12 +418,12 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
         // and display this
         sortApps(DbUtils.getSortsTypes());
     }
-
+    }
     /**
      * @param type sorting type
      */
     public void sortApps(final int type) {
-        new SortTask().execute(type, DbUtils.getAppSortReverseOrder() ? 1 : 0);
+        new SortTask().execute(type, 0);
     }
 
     // the text view and set the various parameters
@@ -521,7 +481,6 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                     //  Log.e(TAG, "onClick: exception:::" + ignore);
                 }
             }
-
         }
     }
 
@@ -569,13 +528,8 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
 
     private void showPopup(String activityName, AppTextView view) {
 
-        Context context;
-        // set theme
-        // if theme wallpaper ie transparent then we have to show other theme
-        if (DbUtils.getTheme() == R.style.Wallpaper)
-            context = new ContextThemeWrapper(this, R.style.AppTheme);
-        else
-            context = new ContextThemeWrapper(this, DbUtils.getTheme());
+        Context context = new ContextThemeWrapper(this, R.style.AppTheme);
+       
 
         PopupMenu popupMenu = new PopupMenu(context, view);
         popupMenu.getMenuInflater().inflate(R.menu.menu, popupMenu.getMenu());
@@ -672,11 +626,7 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                 if (app.getActivityName().equalsIgnoreCase(activityName)) {
                     iterator.remove();
                     //now add new App
-                    int color;
-                    if (DbUtils.isRandomColor()) {
-                        color = Utils.generateColorFromString(activityName);
-                    } else {
-                        color = DbUtils.getAppsColorDefault();
+                    
                     }
                     String appOriginalName = DbUtils.getAppOriginalName(activityName, "");
                     String appName = DbUtils.getAppName(activityName, appOriginalName);
@@ -684,6 +634,7 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                     boolean hide = app.isHidden();
                     boolean freezeSize = app.isSizeFrozen();
                     int appUpdateTime = app.getUpdateTime();
+                    int color = DbUtils.getAppsColorDefault();
                     Apps newApp = new Apps(app.isShortcut(), activityName, appName, getCustomView(), color, DEFAULT_TEXT_SIZE_NORMAL_APPS, hide, freezeSize, openingCounts, appUpdateTime);
 
                     //mAppsList.add(newApp);
@@ -694,7 +645,7 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                 }
             }
         }
-    }
+    
 
     // as method name suggest
     private void freezeAppSize(String activityName) {
@@ -706,7 +657,6 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                 }
             }
         }
-
     }
 
     // as method name suggest
@@ -1291,7 +1241,6 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
         @Override
         protected Void doInBackground(final Integer... integers) {
             final int type = integers[0];
-            final boolean reverseOrder = integers[1] == 1;
             DbUtils.setAppsSortsType(type);
 
             synchronized (mAppsList) {
@@ -1352,9 +1301,7 @@ public class LauncherActivity extends Activity implements View.OnClickListener,
                         break;
                 }
 
-                if (reverseOrder) {
-                    Collections.reverse(mAppsList);
-                }
+ 
             }
             return null;
         }

@@ -66,11 +66,8 @@ public class HiddenAppsDialogs extends Dialog {
 
     private void confirmationAndRemove(Apps apps, View view) {
 
-        Context ctx;
-        if (DbUtils.getTheme() == R.style.Wallpaper)
-            ctx = new ContextThemeWrapper(context, R.style.AppTheme);
-        else
-            ctx = new ContextThemeWrapper(context, DbUtils.getTheme());
+        Context ctx = new ContextThemeWrapper(context, R.style.AppTheme);
+       
 
         PopupMenu popupMenu = new PopupMenu(ctx, view);
         popupMenu.getMenuInflater().inflate(R.menu.remove_popup, popupMenu.getMenu());

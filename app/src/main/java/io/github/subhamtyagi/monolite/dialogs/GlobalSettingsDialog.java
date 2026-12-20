@@ -72,10 +72,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
         setContentView(R.layout.dialog_global_settings);
 
 
-        findViewById(R.id.settings_themes).setOnClickListener(this);
-        freezeSize = findViewById(R.id.settings_freeze_size);
-        freezeSize.setOnClickListener(this);
-
+       
 
         findViewById(R.id.settings_fonts).setOnClickListener(this);
 
@@ -88,20 +85,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
         findViewById(R.id.settings_padding).setOnClickListener(this);
         findViewById(R.id.settings_color_size).setOnClickListener(this);
         findViewById(R.id.settings_sort_app_by).setOnClickListener(this);
-        findViewById(R.id.settings_sort_app_reverse).setOnClickListener(this);
         findViewById(R.id.settings_restart_launcher).setOnClickListener(this);
-
-        //TODO: remove this var
-        TextView colorSniffer = findViewById(R.id.settings_color_sniffer);
-        colorSniffer.setOnClickListener(this);
-
-        if (!BuildConfig.enableColorSniffer) {
-            if (DbUtils.isRandomColor()) {
-                colorSniffer.setText(R.string.fixed_colors);
-            } else
-                colorSniffer.setText(R.string.random_colors);
-        }
-
         findViewById(R.id.settings_frozen_apps).setOnClickListener(this);
         findViewById(R.id.settings_hidden_apps).setOnClickListener(this);
 
@@ -120,21 +104,9 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
             case R.id.settings_fonts:
                 fontSelection(view);
                 break;
-            case R.id.settings_themes:
-                showThemeDialog();
-                break;
-            case R.id.settings_color_sniffer: {
-                if (BuildConfig.enableColorSniffer)
-                    showColorSnifferDialog();
-                else randomColor();
-                break;
-            }
+            
             case R.id.settings_sort_app_by: {
                 sortApps(view);
-                break;
-            }
-            case R.id.settings_sort_app_reverse: {
-                sortAppsReverseOrder();
                 break;
             }
             case R.id.settings_color_size: {
@@ -179,14 +151,8 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
      * @param view
      */
     private void sortApps(View view) {
-        Context context;
-        // set theme
-        // if theme wallpaper ie transparent then we have to show other theme
-        if (DbUtils.getTheme() == R.style.Wallpaper)
-            context = new ContextThemeWrapper(getContext(), R.style.AppTheme);
-        else
-            context = new ContextThemeWrapper(getContext(), DbUtils.getTheme());
-
+        Context context = new ContextThemeWrapper (launcherActivity, R.style.AppTheme);
+        
         PopupMenu popupMenu = new PopupMenu(context, view);
         popupMenu.getMenuInflater().inflate(R.menu.sort_apps_popups, popupMenu.getMenu());
 
@@ -220,11 +186,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
         popupMenu.show();
     }
 
-    private void sortAppsReverseOrder() {
-        DbUtils.setAppSortReverseOrder(!DbUtils.getAppSortReverseOrder());
-        launcherActivity.sortApps(DbUtils.getSortsTypes());
-        cancel();
-    }
+   
 
     private void showColorAndSizeDialog() {
         launcherActivity.setColorsAndSize();
@@ -233,14 +195,8 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
 
     private void setFlowLayoutAlignment(View view) {
 
-        Context context;
-        // set theme
-        // if theme is  wallpaper i.e. transparent then we have to show other theme:
-        if (DbUtils.getTheme() == R.style.Wallpaper)
-            context = new ContextThemeWrapper(getContext(), R.style.AppTheme);
-        else
-            context = new ContextThemeWrapper(getContext(), DbUtils.getTheme());
-
+        Context context = new ContextThemeWrapper(launcherActivity, R.style.AppTheme);
+       
         PopupMenu popupMenu = new PopupMenu(context, view);
         popupMenu.getMenuInflater().inflate(R.menu.alignment_popup, popupMenu.getMenu());
 
@@ -262,41 +218,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
 
     }
 
-    private void randomColor() {
-        boolean rColor = !DbUtils.isRandomColor();
-        DbUtils.randomColor(rColor);
-        cancel();
-        if (rColor) {
-            int color;
-            for (Apps app : LauncherActivity.mAppsList) {
-                color = DbUtils.getAppColor(app.getActivityName());
-                if (color == DbUtils.NULL_TEXT_COLOR) {
-                    color = Utils.generateColorFromString(app.getActivityName());
-                    app.getTextView().setTextColor(color);
-                }
-            }
-        } else {
-            launcherActivity.recreate();
-        }
-    }
 
-    private void showColorSnifferDialog() {
-        cancel();
-        Intent intent = context.getPackageManager().getLaunchIntentForPackage("ryey.colorsniffer");
-
-        // if color snifer app is not installed then send user to install it
-        // else show color sniffer option
-        if (intent == null) {
-            //Change this to proper url , currently this also show BASTARD PLAY STORE
-            Uri uri = Uri.parse("market://details?id=ryey.colorsniffer");
-            Intent i = new Intent(Intent.ACTION_VIEW, uri);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(i);
-        } else {
-            new ColorSnifferDialog(getContext(), launcherActivity).show();
-
-        }
-    }
 
     private void freezeAppsSize() {
         boolean b = DbUtils.isSizeFrozen();
@@ -318,10 +240,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
         cancel();
     }
 
-    private void showThemeDialog() {
-        cancel();
-        new ThemeSelectorDialog(getContext(), launcherActivity).show();
-    }
+    
 
     private void defaultSettings() {
         if (!BuildConfig.DEBUG) {
@@ -381,14 +300,7 @@ public class GlobalSettingsDialog extends Dialog implements View.OnClickListener
 
     private void fontSelection(View view) {
 
-        Context context;
-        // set theme
-        // if theme wallpaper ie transparent then we have to show other theme
-        if (DbUtils.getTheme() == R.style.Wallpaper)
-            context = new ContextThemeWrapper(getContext(), R.style.AppTheme);
-        else
-            context = new ContextThemeWrapper(getContext(), DbUtils.getTheme());
-
+        Context context = new ContextThemeWrapper(launcherActivity, R.style.AppTheme);
         PopupMenu popupMenu = new PopupMenu(context, view);
         popupMenu.getMenuInflater().inflate(R.menu.font_selection_popup, popupMenu.getMenu());
 
