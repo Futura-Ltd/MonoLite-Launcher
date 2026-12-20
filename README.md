@@ -43,7 +43,7 @@
 * ### Android Libraries
   * [android-flowlayout](https://github.com/ApmeM/android-flowlayout) by [Artem.Votincev](https://github.com/ApmeM), License [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0)
   * [ColorSeekBar](https://github.com/rtugeek/ColorSeekBar) by [Jack Fu](https://github.com/rtugeek), License [WTFPL](http://www.wtfpl.net/)
-  * [TinyPinyin](https://github.com/promeG/TinyPinyin) by [promeG](https://github.com/promeG), License [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0)
+  *(http://www.apache.org/licenses/LICENSE-2.0)
 * ### Fonts 
   * [Raleway fonts](https://github.com/impallari/Raleway/) by [Pablo Impallari](https://github.com/impallari) License [SIL Open Font License, Version 1.1](http://scripts.sil.org/OFL)
 
