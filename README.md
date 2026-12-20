@@ -1,8 +1,7 @@
 <p align="center"><a href="https://f-droid.org/packages/io.github.subhamtyagi.monolite"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="50"></a></p>
-<h1 align="center"><b>MonoLite auncher</b></h1>
+<h1 align="center"><b>MonoLite Launcher</b></h1>
 <h4 align="center">MonoLite Launcher is a fast, simple, minimal and customizable single-page Android launcher aiming to provide the fastest and simplest user experience.</h4>
-<p align="center">
-<a href="https://hosted.weblate.org/projects/last-launcher" alt="Translate on Weblate"><img src="https://img.shields.io/badge/Translation-Weblate-red" ></a>
+
 </p>
 <hr>
 
@@ -28,10 +27,6 @@
 3. Translate this app on [Weblate](https://hosted.weblate.org/projects/last-launcher) in your local language.
 
 
-[![Translation status](https://hosted.weblate.org/widgets/last-launcher/-/last-launcher/multi-blue.svg)](https://hosted.weblate.org/engage/last-launcher/?utm_source=widget)
-
-
-
 <h2 align="center"><b> Screenshots</b><h2>
 
 | Home|Home|Home|Home|
@@ -48,7 +43,7 @@
 * ### Android Libraries
   * [android-flowlayout](https://github.com/ApmeM/android-flowlayout) by [Artem.Votincev](https://github.com/ApmeM), License [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0)
   * [ColorSeekBar](https://github.com/rtugeek/ColorSeekBar) by [Jack Fu](https://github.com/rtugeek), License [WTFPL](http://www.wtfpl.net/)
-  * [TinyPinyin](https://github.com/promeG/TinyPinyin) by [promeG](https://github.com/promeG), License [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0)
+  *(http://www.apache.org/licenses/LICENSE-2.0)
 * ### Fonts 
   * [Raleway fonts](https://github.com/impallari/Raleway/) by [Pablo Impallari](https://github.com/impallari) License [SIL Open Font License, Version 1.1](http://scripts.sil.org/OFL)
 
