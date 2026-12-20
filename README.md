@@ -28,10 +28,6 @@
 3. Translate this app on [Weblate](https://hosted.weblate.org/projects/last-launcher) in your local language.
 
 
-[![Translation status](https://hosted.weblate.org/widgets/last-launcher/-/last-launcher/multi-blue.svg)](https://hosted.weblate.org/engage/last-launcher/?utm_source=widget)
-
-
-
 <h2 align="center"><b> Screenshots</b><h2>
 
 | Home|Home|Home|Home|
