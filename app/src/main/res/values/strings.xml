@@ -12,14 +12,11 @@
     <!--Uninstall apps : as same as android settings-->
     <string name="uninstall">Uninstall</string>
     <string name="fonts">Fonts</string>
-    <string name="themes">Themes</string>
     <string name="set_to_primary_colors">Set Primary Colors</string>
     <string name="backup">Backup</string>
 
     <string name="reset_to_default_settings">Reset to default Settings</string>
     <string name="app_info">App Info</string>
-
-    <string name="random_colors">Random Colors</string>
 
 
     <string name="customize_with_color_sniffer" translatable="false">ColorSniffer…</string>
@@ -35,26 +32,9 @@
     <string name="fixed_colors">Fixed Colors</string>
     <string name="freeze_apps_size">Freeze Apps Size</string>
     <string name="unfreeze_app_size">Unfreeze Apps Size</string>
-    <string name="default_theme">Default Theme</string>
-    <string name="background_wallpaper">Background Wallpaper</string>
-    <!--THIS IS THEME NAME-->
-    <string name="white_on_black">White on Black</string>
-    <!--THIS IS THEME NAME-->
-    <string name="black_on_white">Black on White</string>
-    <!--THIS IS THEME NAME-->
-    <string name="white_on_grey">White on Grey</string>
-    <!--THIS IS THEME NAME-->
-    <string name="black_on_grey">Black on Grey</string>
-    <!--THIS IS THEME NAME-->
-    <string name="hacker_green">Hacker Green</string>
-    <!--THIS IS THEME NAME-->
-    <string name="hacker_red">Hacker Red</string>
     <string name="choose_old_backup_files">Choose previous backup file</string>
     <string name="color_sniffer" translatable="false">Color Sniffer</string>
 
-    <string name="from_clipboard">From Clipboard</string>
-
-    <string name="from_color_sniffer_app">From ColorSniffer App</string>
 
     <string name="backup_saved_to_downloads">Backup saved to Downloads</string>
     <string name="some_error_occurred">Some error occurred</string>
